@@ -1,5 +1,8 @@
 [Unit]
 Description=RedBorder Druid Indexer Manager
+# It needs the network to resolve and reach zookeeper when it starts
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=simple
@@ -7,6 +10,10 @@ User=rb-druid-indexer
 Group=rb-druid-indexer
 ExecStart=/usr/bin/rb-druid-indexer --config /etc/rb-druid-indexer/config.yml
 TimeoutStopSec=5
+# It exits with an error when it cannot connect or reconnect to zookeeper (boot before the network,
+# zookeeper without quorum...): start it again until zookeeper is back
+Restart=on-failure
+RestartSec=10
 
 # Hardening settings
 PrivateTmp=true
