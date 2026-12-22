@@ -69,18 +69,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v2
 
-      - name: Set up Docker Compose
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y docker-compose
-
       - name: Generate docker-compose.yml
         run: |
           ./integration/rb_generate_compose.sh > ./integration/docker-compose.yml
 
       - name: Start Docker containers
         run: |
-          cd integration && docker-compose -f docker-compose.yml up -d
+          cd integration && docker compose -f docker-compose.yml up -d
 
       - name: Build rb-druid-indexer
         run: |
@@ -129,4 +124,4 @@ jobs:
 
       - name: Stop Docker containers
         run: |
-          docker-compose -f ./integration/docker-compose.yml down
+          docker compose -f ./integration/docker-compose.yml down
